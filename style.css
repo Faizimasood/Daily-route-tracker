@@ -1,0 +1,263 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #f1f4f8;
+    color: #263445;
+}
+
+.app-container {
+    max-width: 1100px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+
+header {
+    text-align: center;
+    padding: 15px;
+    background: #183653;
+    color: white;
+    border-radius: 8px;
+}
+
+header h1 {
+    margin-bottom: 5px;
+}
+
+.main-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+button {
+    padding: 11px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #245b87;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #173e60;
+}
+
+.page {
+    display: none;
+    padding: 20px 5px;
+}
+
+.page.active {
+    display: block;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 11px;
+    margin-top: 6px;
+    border: 1px solid #ccd4df;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 80px;
+}
+
+.save-button {
+    margin-top: 20px;
+    background: #18834c;
+    min-width: 150px;
+}
+
+.summary-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.summary-box {
+    flex: 1;
+    min-width: 220px;
+    background: #eaf1f8;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.summary-box p {
+    font-size: 28px;
+    font-weight: bold;
+    color: #18834c;
+}
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 15px;
+    color: #788797;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 8px;
+    }
+
+    .app-container {
+        padding: 12px;
+    }
+
+    .main-navigation button {
+        flex: 1 1 45%;
+    }
+}
+
+/* ==================================
+   RECORDS MANAGEMENT TABLE
+================================== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th {
+    background: #183653;
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+
+td {
+    padding: 11px;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+    background: #f1f5f9;
+}
+
+.records-summary {
+    background: #eaf1f8;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 8px;
+}
+
+.records-summary h3 {
+    margin: 8px 0;
+}
+
+.edit-button {
+    background: #245b87;
+    padding: 7px 10px;
+    margin: 2px;
+}
+
+.delete-button {
+    background: #b83232;
+    padding: 7px 10px;
+    margin: 2px;
+}
+
+/* ==========================================
+   FINANCIAL REPORTS
+========================================== */
+
+#reports button,
+#search button {
+    margin-top: 12px;
+    margin-right: 6px;
+}
+
+#reports .summary-box,
+#search .summary-box {
+    margin-top: 20px;
+}
+
+
+/* ==========================================
+   PDF PRINT SETTINGS
+========================================== */
+
+@media print {
+
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .app-container {
+        box-shadow: none;
+        max-width: 100%;
+        padding: 10px;
+    }
+
+    header,
+    .main-navigation,
+    footer,
+    button,
+    input,
+    label {
+        display: none !important;
+    }
+
+    .page {
+        display: none !important;
+    }
+
+    .page.active {
+        display: block !important;
+    }
+
+    table {
+        width: 100%;
+        min-width: 0;
+        font-size: 11px;
+    }
+
+    th {
+        background: #183653 !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .summary-box {
+        border: 1px solid #ccc;
+        break-inside: avoid;
+    }
+
+    h2, h3 {
+        color: black;
+    }
+
+    .table-container {
+        overflow: visible;
+    }
+
+}

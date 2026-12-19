@@ -1,0 +1,688 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#183653">
+
+    <meta name="description"
+          content="Daily Route Income Tracker">
+
+    <title>Daily Route Income Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="app-container">
+
+
+    <!-- ==========================================
+         APPLICATION HEADER
+    =========================================== -->
+
+    <header>
+
+        <h1> Haji Muhibullah's Daily Route Income Tracker</h1>
+
+        <p>Manage Your Routes, Mileage and Earnings</p>
+
+    </header>
+
+
+
+    <!-- ==========================================
+         MAIN NAVIGATION
+    =========================================== -->
+
+    <nav class="main-navigation">
+
+        <button type="button"
+                onclick="showPage('dashboard')">
+            Dashboard
+        </button>
+
+        <button type="button"
+                onclick="showPage('entry')">
+            New Entry
+        </button>
+
+        <button type="button"
+                onclick="showPage('records')">
+            Records Management
+        </button>
+
+        <button type="button"
+                onclick="showPage('reports')">
+            Income Reports
+        </button>
+
+        <button type="button"
+                onclick="showPage('search')">
+            Custom Date Search
+        </button>
+
+    </nav>
+
+
+
+    <!-- ==========================================
+         1. DASHBOARD
+    =========================================== -->
+
+    <section id="dashboard" class="page active">
+
+        <h2>Dashboard</h2>
+
+        <p>Welcome to your Daily Route Income Tracker.</p>
+
+
+        <div class="summary-container">
+
+
+            <div class="summary-box">
+
+                <h3>Today's Income</h3>
+
+                <p id="todayIncome">$0.00</p>
+
+            </div>
+
+
+            <div class="summary-box">
+
+                <h3>This Month's Income</h3>
+
+                <p id="monthlyIncome">$0.00</p>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="dashboard-actions">
+
+            <button type="button"
+                    onclick="showPage('entry')">
+
+                Add New Route
+
+            </button>
+
+
+            <button type="button"
+                    onclick="showPage('records')">
+
+                View All Records
+
+            </button>
+
+
+            <button type="button"
+                    onclick="showPage('reports')">
+
+                View Income Reports
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         2. NEW ROUTE ENTRY
+    =========================================== -->
+
+    <section id="entry" class="page">
+
+        <h2>New Route Entry</h2>
+
+        <p>Enter your route information and income earned.</p>
+
+
+        <div class="form-container">
+
+
+            <!-- ENTRY DATE -->
+
+            <label for="entryDate">
+                Entry Date
+            </label>
+
+            <input type="date"
+                   id="entryDate"
+                   required>
+
+
+
+            <!-- STARTING CITY -->
+
+            <label for="fromCity">
+                Starting Location
+            </label>
+
+            <select id="fromCity" required>
+
+                <option value="">
+                    Select Starting City
+                </option>
+
+            </select>
+
+
+            <input type="text"
+                   id="customFromCity"
+                   placeholder="Enter starting location manually"
+                   style="display:none;">
+
+
+
+            <!-- DESTINATION CITY -->
+
+            <label for="toCity">
+                Destination Location
+            </label>
+
+            <select id="toCity" required>
+
+                <option value="">
+                    Select Destination City
+                </option>
+
+            </select>
+
+
+            <input type="text"
+                   id="customToCity"
+                   placeholder="Enter destination manually"
+                   style="display:none;">
+
+
+
+            <!-- DISTANCE -->
+
+            <label for="miles">
+                Distance (Miles)
+            </label>
+
+            <input type="number"
+                   id="miles"
+                   placeholder="Enter miles"
+                   min="0"
+                   step="0.1"
+                   required>
+
+
+
+            <!-- INCOME -->
+
+            <label for="income">
+                Income Earned ($)
+            </label>
+
+            <input type="number"
+                   id="income"
+                   placeholder="Enter income"
+                   min="0"
+                   step="0.01"
+                   required>
+
+
+
+            <!-- NOTES -->
+
+            <label for="notes">
+                Additional Notes (Optional)
+            </label>
+
+            <textarea id="notes"
+                      rows="3"
+                      placeholder="Enter additional information"></textarea>
+
+
+
+            <!-- SAVE BUTTON -->
+
+            <button type="button"
+                    class="save-button">
+
+                Save Entry
+
+            </button>
+
+
+
+            <!-- CANCEL EDIT BUTTON -->
+
+            <button type="button"
+                    id="cancelEditButton"
+                    style="display:none;">
+
+                Cancel Editing
+
+            </button>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         3. RECORDS MANAGEMENT
+    =========================================== -->
+
+    <section id="records" class="page">
+
+        <h2>Records Management</h2>
+
+        <p>View, edit and delete your saved route entries.</p>
+
+
+        <!-- RECORD SUMMARY -->
+
+        <div class="summary-container">
+
+
+            <div class="summary-box">
+
+                <h3>Total Income</h3>
+
+                <p id="recordsTotal">$0.00</p>
+
+            </div>
+
+
+            <div class="summary-box">
+
+                <h3>Total Miles</h3>
+
+                <p id="recordsMiles">0</p>
+
+            </div>
+
+
+            <div class="summary-box">
+
+                <h3>Total Routes</h3>
+
+                <p id="recordsCount">0</p>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- RECORD TABLE -->
+
+        <h3>Saved Route Entries</h3>
+
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Date</th>
+
+                        <th>From</th>
+
+                        <th>To</th>
+
+                        <th>Miles</th>
+
+                        <th>Income</th>
+
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="recordsTableBody">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         4. INCOME REPORTS
+    =========================================== -->
+
+    <section id="reports" class="page">
+
+        <h2>Income Reports</h2>
+
+        <p>Review your monthly and rolling 30-day earnings.</p>
+
+
+
+        <!-- MONTHLY REPORT -->
+
+        <h3>Monthly Income Summary</h3>
+
+
+        <label for="reportMonth">
+            Select Month
+        </label>
+
+        <input type="month"
+               id="reportMonth">
+
+
+
+        <div class="report-actions">
+
+            <button type="button"
+                    id="generateMonthlyReport">
+
+                Generate Monthly Report
+
+            </button>
+
+
+            <button type="button"
+                    id="generate30DayReport">
+
+                Generate Last 30 Days Report
+
+            </button>
+
+
+            <button type="button"
+                    id="printMonthlyReport">
+
+                Export Report to PDF
+
+            </button>
+
+        </div>
+
+
+
+        <!-- REPORT TOTALS -->
+
+        <div class="summary-container">
+
+
+            <div class="summary-box">
+
+                <h3>Total Income</h3>
+
+                <p id="reportTotalIncome">$0.00</p>
+
+            </div>
+
+
+            <div class="summary-box">
+
+                <h3>Total Miles</h3>
+
+                <p id="reportTotalMiles">0</p>
+
+            </div>
+
+
+            <div class="summary-box">
+
+                <h3>Total Routes</h3>
+
+                <p id="reportTotalRoutes">0</p>
+
+            </div>
+
+
+            <div class="summary-box">
+
+                <h3>Average Income Per Route</h3>
+
+                <p id="reportAverageIncome">$0.00</p>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- MONTHLY ROUTE DETAILS -->
+
+        <h3>Monthly Route Details</h3>
+
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Date</th>
+
+                        <th>From</th>
+
+                        <th>To</th>
+
+                        <th>Miles</th>
+
+                        <th>Income</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="monthlyReportBody">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         5. CUSTOM DATE SEARCH
+    =========================================== -->
+
+    <section id="search" class="page">
+
+        <h2>Custom Date Range Search</h2>
+
+        <p>
+            Find all route entries between any two dates.
+        </p>
+
+
+
+        <!-- START DATE -->
+
+        <label for="searchFrom">
+            Start Date
+        </label>
+
+        <input type="date"
+               id="searchFrom">
+
+
+
+        <!-- END DATE -->
+
+        <label for="searchTo">
+            End Date
+        </label>
+
+        <input type="date"
+               id="searchTo">
+
+
+
+        <!-- SEARCH BUTTON -->
+
+        <div class="report-actions">
+
+            <button type="button"
+                    id="runDateSearch">
+
+                Search Records
+
+            </button>
+
+
+            <button type="button"
+                    id="printSearchReport">
+
+                Export Search Results to PDF
+
+            </button>
+
+        </div>
+
+
+
+        <!-- SEARCH TOTALS -->
+
+        <div class="summary-container">
+
+
+            <div class="summary-box">
+
+                <h3>Total Income</h3>
+
+                <p id="searchTotalIncome">$0.00</p>
+
+            </div>
+
+
+            <div class="summary-box">
+
+                <h3>Total Miles</h3>
+
+                <p id="searchTotalMiles">0</p>
+
+            </div>
+
+
+            <div class="summary-box">
+
+                <h3>Total Routes</h3>
+
+                <p id="searchTotalRoutes">0</p>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- SEARCH RESULTS -->
+
+        <h3>Search Results</h3>
+
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Date</th>
+
+                        <th>From</th>
+
+                        <th>To</th>
+
+                        <th>Miles</th>
+
+                        <th>Income</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="searchResultsBody">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         APPLICATION FOOTER
+    =========================================== -->
+
+    <footer>
+
+        <p>
+            Daily Route Income Tracker
+        </p>
+
+        <p>
+            Your records are stored locally on this device.
+        </p>
+
+        <p>
+            Version 2.0
+        </p>
+
+    </footer>
+
+
+</div>
+
+
+
+<!-- ==========================================
+     JAVASCRIPT FILES
+     IMPORTANT: KEEP THIS ORDER
+=========================================== -->
+
+<script src="database.js"></script>
+
+<script src="cities.js"></script>
+
+<script src="app.js"></script>
+
+<script src="reports.js"></script>
+
+
+</body>
+
+</html>
